@@ -1,0 +1,43 @@
+services:
+  lungai:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: lungai:latest
+    container_name: lungai
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      # Override path defaults so volumes mount cleanly
+      LUNGAI_UPLOAD_DIR: /srv/lungai/data/uploads
+      LUNGAI_OUTPUT_DIR: /srv/lungai/data/outputs
+      LUNGAI_REPORT_DIR: /srv/lungai/data/reports
+      LUNGAI_CHECKPOINT_DIR: /srv/lungai/data/checkpoints
+    volumes:
+      - ./data/uploads:/srv/lungai/data/uploads
+      - ./data/outputs:/srv/lungai/data/outputs
+      - ./data/reports:/srv/lungai/data/reports
+      - ./data/checkpoints:/srv/lungai/data/checkpoints
+      - ./data/raw:/srv/lungai/data/raw         # optional: dataset for training-in-container
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+  # GPU profile — start with `docker compose --profile gpu up`
+  lungai-gpu:
+    extends: lungai
+    container_name: lungai-gpu
+    profiles: ["gpu"]
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]

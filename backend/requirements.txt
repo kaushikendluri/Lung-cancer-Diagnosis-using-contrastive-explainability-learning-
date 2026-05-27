@@ -1,0 +1,38 @@
+# Web
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+python-multipart==0.0.9
+pydantic==2.9.2
+pydantic-settings==2.5.2
+
+# ML
+torch>=2.2.0
+torchvision>=0.17.0
+numpy>=1.26,<2.0
+scipy>=1.11
+scikit-learn>=1.4
+scikit-image>=0.22
+
+# Medical imaging
+pydicom>=2.4
+SimpleITK>=2.3
+nibabel>=5.2
+
+# Image / viz
+opencv-python-headless>=4.9
+Pillow>=10.0
+matplotlib>=3.8
+albumentations>=1.4
+
+# Reporting
+reportlab>=4.1
+
+# Utility
+PyYAML>=6.0
+tqdm>=4.66
+tensorboard>=2.16
+loguru>=0.7
+
+# Test
+pytest>=8.0
+httpx>=0.27

@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+frontend/dist/
+.npm/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+*.swp
+
+# Project state
+.env
+data/uploads/*
+data/outputs/*
+data/reports/*
+data/checkpoints/*
+!data/uploads/.gitkeep
+!data/outputs/.gitkeep
+!data/reports/.gitkeep
+!data/checkpoints/.gitkeep
+
+# Logs
+*.log

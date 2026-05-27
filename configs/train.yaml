@@ -1,0 +1,55 @@
+# LungAI training configuration
+# =============================
+
+# Data
+data:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  image_size: [96, 96, 64]      # D x H x W after isotropic resampling (volumetric)
+  hu_window: [-1000, 400]       # lung HU window (low, high) for normalization
+  num_classes: 3                # normal, benign, malignant
+  class_names: ["normal", "benign", "malignant"]
+  val_split: 0.15
+  test_split: 0.15
+  num_workers: 2
+
+# Model
+model:
+  backbone: "resnet3d18"        # 3D ResNet-18 style
+  feature_dim: 512
+  projection_dim: 128           # SimCLR projection head output
+  attention_heads: 4
+  attention_dim: 256
+  dropout: 0.3
+
+# Optimization
+optim:
+  optimizer: "adamw"
+  lr: 3.0e-4
+  weight_decay: 1.0e-4
+  scheduler: "onecycle"
+  max_epochs: 50
+  warmup_epochs: 3
+  batch_size: 4
+  amp: true                     # mixed precision
+  grad_clip: 1.0
+
+# Loss weights — total = w_ce*CE + w_nt*NTXent + w_ssc*SaliencyConsistency
+loss:
+  w_ce: 1.0
+  w_nt: 0.3
+  w_ssc: 0.2
+  ntxent_temperature: 0.5
+
+# Callbacks
+callbacks:
+  early_stop_patience: 8
+  ckpt_dir: data/checkpoints
+  log_dir: data/checkpoints/tb
+
+# Quick mode (used when --quick flag is passed; small for CPU smoke test)
+quick:
+  max_epochs: 2
+  batch_size: 2
+  image_size: [48, 48, 32]
+  num_synthetic: 24             # generate this many synthetic cases on the fly

@@ -1,0 +1,8 @@
+# Runtime inference config
+checkpoint: data/checkpoints/best.pt
+device: "auto"                  # auto | cuda | cpu
+image_size: [96, 96, 64]
+hu_window: [-1000, 400]
+num_classes: 3
+class_names: ["normal", "benign", "malignant"]
+gradcam_target_layer: "encoder.layer4"
